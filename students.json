@@ -28,11 +28,5 @@
     "age": 22,
     "department": "GOAT",
     "id": 7
-  },
-  {
-    "id": 8,
-    "name": "buchu",
-    "age": 210,
-    "department": "AI Engineer"
   }
 ]
