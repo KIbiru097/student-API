@@ -1,0 +1,32 @@
+[
+  {
+    "id": 7,
+    "name": "Messi",
+    "age": 22,
+    "department": "GOAT"
+  },
+  {
+    "id": 7,
+    "name": "Messi",
+    "age": 22,
+    "department": "GOAT"
+  },
+  {
+    "id": 5,
+    "name": "Hana",
+    "age": 22,
+    "department": "Information Systems"
+  },
+  {
+    "id": 6,
+    "name": "Samuel",
+    "age": 25,
+    "department": "Cyber Security"
+  },
+  {
+    "name": "Messi",
+    "age": 22,
+    "department": "GOAT",
+    "id": 7
+  }
+]
