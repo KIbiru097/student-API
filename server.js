@@ -12,16 +12,31 @@ const writeData = (data) => {
 
 };
 
-const server = http.createServer((req, res) => {
-
-  const url = req.url;
-  const method = req.method;
+   const server = http.createServer((req, res) => {
+  
+    const url = req.url;
+   const method = req.method;
 
   if (url === "/students" && method === "GET") {
     const data = readData();
     res.writeHead(200, { "Content-Type": "application/json" });
     res.end(JSON.stringify(data));
-  } else {
+  } 
+ 
+  // GET student by ID
+  else if (url.startsWith("/students/") && method === "GET") {
+    const id = parseInt(url.split("/")[2]);
+    const data = readData();
+    const student = data.find(s => s.id === id);  
+   if (student) {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify(student));
+    } else {
+      res.writeHead(404);
+      res.end("Student not found");
+    }
+  }
+  else {
     res.writeHead(404);
     res.end("Route not found");
   }
