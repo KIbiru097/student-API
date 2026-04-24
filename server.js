@@ -36,6 +36,26 @@ const writeData = (data) => {
       res.end("Student not found");
     }
   }
+else if (url === "/students" && method === "POST") {
+  let body = "";
+
+  req.on("data", chunk => {
+    body += chunk.toString();
+  });
+
+  req.on("end", () => {
+    const newStudent = JSON.parse(body);
+    const data = readData();
+
+    newStudent.id = data.length ? data[data.length - 1].id + 1 : 1;
+    data.push(newStudent);
+
+    writeData(data);
+
+    res.writeHead(201, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(newStudent));
+  });
+}
   else {
     res.writeHead(404);
     res.end("Route not found");
