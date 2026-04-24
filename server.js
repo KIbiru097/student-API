@@ -8,11 +8,23 @@ const readData = () => {
 };
 
 const writeData = (data) => {
-    fs.writeFileSync(FILE_PATH, JSON.stringify(data, null, 2));
+    fs.writeFileSync("students.json" , JSON.stringify(data , null ,2))
+
 };
+
 const server = http.createServer((req, res) => {
-res.writeHead(200);
-res.end("Server is running ......");
+
+  const url = req.url;
+  const method = req.method;
+
+  if (url === "/students" && method === "GET") {
+    const data = readData();
+    res.writeHead(200, { "Content-Type": "application/json" });
+    res.end(JSON.stringify(data));
+  } else {
+    res.writeHead(404);
+    res.end("Route not found");
+  }
 });
 
 server.listen(PORT, () => {
